@@ -1,97 +1,77 @@
-# 🔐 Case Vault
+# Case Vault
 
-A fun detective game website: open a case file, interrogate suspects, inspect evidence, use hints and accuse the culprit. Solve cases to earn points, climb the ranks and unlock the Top Secret case.
+Case Vault is a detective game website. The player opens case files, questions suspects, looks at the evidence and tries to find out who is guilty. Every case starts with 100 points. Hints and wrong accusations cost points, and the points from solved cases add up to a detective rank.
 
-Built with **HTML, CSS and JavaScript only**, using **only** what we learned in class (the CampusHub project). No extra libraries, no features we didn't cover.
+Project for the web programming course at FIEK, made with HTML, CSS and JavaScript.
 
-## 🔀 Team workflow
+## How to run
 
-We work with branches and Pull Requests. Team Lead: **Klea**. See **[WORKFLOW.md](WORKFLOW.md)** for every person's branch and commands.
+Download or clone the repository and open `index.html` in a browser. No installation is needed.
 
-## ▶️ How to run
+Progress (solved cases, points, the detective profile) is saved in the browser with `localStorage`, so it stays after refreshing the page.
 
-Open `index.html` in the browser. That's it. Progress is saved in `localStorage`, so it stays after you refresh.
+## Pages
 
-> Tip: In VS Code, the "Live Server" extension makes it even easier.
+- **Home** (`index.html`) - introduction, how to play and the featured case
+- **Case Files** (`cases.html`) - all the cases, with filters for difficulty and status
+- **Investigation** (`case.html`) - the page where a case is played: story, suspects, evidence, hints, notebook and accusation
+- **Detective HQ** (`detective.html`) - detective ID form, rank, badges, case history and other detectives loaded with `fetch()`
+- **The Agency** (`agency.html`) - the team, a form to report a new mystery, and FAQ
 
-## 📁 Project structure
+## Features
+
+- 6 cases with different difficulty levels; the last one unlocks after solving 3 cases
+- Suspects with alibis and motives, evidence notes that open on click
+- Hints that cost 15 points, wrong accusations that cost 20 points
+- Notebook for each case, saved in `localStorage`
+- Ranks from Rookie to Mastermind, and badges
+- Forms with validation (detective ID, report a mystery)
+- Responsive layout for phones
+
+## Project structure
 
 ```
-case-vault/
-├── index.html        Home page                     (Person 1)
-├── cases.html        Case Files page               (Person 2)
-├── case.html         Investigation room            (Person 3)
-├── detective.html    Detective HQ                  (Person 4)
-├── agency.html       The Agency                    (Person 5)
+CaseVault/
+├── index.html
+├── cases.html
+├── case.html
+├── detective.html
+├── agency.html
 ├── css/
-│   ├── base.css      Shared styles for all pages   (Person 1)
-│   ├── home.css                                    (Person 1)
-│   ├── cases.css                                   (Person 2)
-│   ├── case.css                                    (Person 3)
-│   ├── detective.css                               (Person 4)
-│   └── agency.css                                  (Person 5)
+│   ├── base.css        shared styles (header, buttons, cards, footer)
+│   ├── home.css
+│   ├── cases.css
+│   ├── case.css
+│   ├── detective.css
+│   └── agency.css
 └── js/
-    ├── main.js       Shared: progress, ranks, menu (Person 1)
-    ├── home.js                                     (Person 1)
-    ├── data.js       All 6 mysteries               (Person 2)
-    ├── cases.js                                    (Person 2)
-    ├── case.js                                     (Person 3)
-    ├── detective.js                                (Person 4)
-    └── agency.js                                   (Person 5)
+    ├── data.js         all the cases
+    ├── main.js         shared functions (points, ranks, header)
+    ├── home.js
+    ├── cases.js
+    ├── case.js
+    ├── detective.js
+    └── agency.js
 ```
 
-Every page loads the scripts in this order: `data.js` → `main.js` → the page's own script.
+Every page loads `data.js` and `main.js` first, then its own script.
 
-## 👥 Who does what
+## Team
 
-Each of the **5 people** owns **one page + its CSS + its JS**, so everyone has an equal part to present.
-Every file starts with `START: PERSON X` and ends with `END: PERSON X`.
+| Member | Part | Files |
+|---|---|---|
+| ________ | Home page and shared styles | `index.html`, `css/base.css`, `css/home.css`, `js/main.js`, `js/home.js` |
+| ________ | Case Files and case data | `cases.html`, `css/cases.css`, `js/data.js`, `js/cases.js` |
+| ________ | Investigation page | `case.html`, `css/case.css`, `js/case.js` |
+| ________ | Detective HQ | `detective.html`, `css/detective.css`, `js/detective.js` |
+| ________ | The Agency | `agency.html`, `css/agency.css`, `js/agency.js` |
 
-| Person | Part | Files | What it covers |
-|---|---|---|---|
-| **Person 1** — ________ | Site shell + Home | `index.html`, `css/base.css`, `css/home.css`, `js/main.js`, `js/home.js` | Shared styles (header, nav, buttons, cards, footer). Shared helper functions (points, ranks, header badge). Home page: hero, stats, how to play, featured case. |
-| **Person 2** — ________ | Case Files | `cases.html`, `css/cases.css`, `js/data.js`, `js/cases.js` | Writing the 6 mysteries (array of objects). Creating the case cards with `createElement`, difficulty + status filters, progress bar, locked Top Secret case. |
-| **Person 3** — ________ | Investigation room | `case.html`, `css/case.css`, `js/case.js` | Story, interrogating suspects, evidence board, hints that cost points, notebook saved in localStorage, accusing the culprit, result box. |
-| **Person 4** — ________ | Detective HQ | `detective.html`, `css/detective.css`, `js/detective.js` | Registration form, Detective ID card, rank, badges, case history **table**, rival detectives loaded with **fetch()**, reset progress. |
-| **Person 5** — ________ | The Agency | `agency.html`, `css/agency.css`, `js/agency.js` | Team cards made from an array with `createElement`, "Report a mystery" form with a live case-file preview saved in localStorage, FAQ accordion. |
+Team Lead: Klea Rexhepi
 
-### Working together
-- Only edit **your own files**. If you need something in a shared file (`base.css`, `main.js`, `data.js`), ask its owner.
-- Helper functions in `main.js` that every page can use: `isSolved(id)`, `getSolved(id)`, `getTotalPoints()`, `getSolvedCount()`, `getRankName(points)`, `getDifficultyClass(difficulty)`, `updateRankBadge()`.
+Each member worked on their own branch and opened a Pull Request, which the Team Lead reviewed and merged into `main`.
 
-### How the pages talk to each other (localStorage)
-| Key | Example value | Saved by | Used by |
-|---|---|---|---|
-| `currentCase` | `cookie-heist` | cases.js / home.js (when you click "Open file") | case.js |
-| `solved-cookie-heist` | `{"points":85,"hints":1,"wrong":0}` | case.js | every page |
-| `notes-cookie-heist` | `Leo is sus` | case.js | case.js |
-| `detective` | `{"name":"Klea","avatar":"🦊",...}` | detective.js | header + detective.js |
-| `reportedMystery` | `{"title":"The Missing Burek",...}` | agency.js | agency.js |
+## Technologies
 
-## 📚 Class topics used (and where)
-
-| Topic from class | Where it's used |
-|---|---|
-| Semantic HTML (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`) | All pages |
-| Forms: text, email, number, select, textarea, checkbox, `required`, `minlength`, `min/max` | `detective.html`, `agency.html` |
-| Tables (`thead`, `tbody`, `th scope`) | Case history in `detective.html` |
-| `<strong>`, `<em>` | All pages |
-| CSS Flexbox + Grid, `repeat(minmax())` | All CSS files |
-| `:hover`, `:focus`, `transition`, `transform: translateY` | Buttons and cards |
-| `@keyframes` (fade-in) + `prefers-reduced-motion` | `base.css` |
-| Media queries (800px, 520px) | All CSS files |
-| `let` / `const`, `if / else if / else`, `&&`, `\|\|`, `===`, functions with `return` | All JS files |
-| `onclick="..."` in HTML | FAQ in `agency.html` |
-| `getElementById`, `querySelector`, `querySelectorAll` | All JS files |
-| `textContent`, `innerHTML`, `.value`, `.style.display`, `.style.width` | All JS files |
-| `createElement` + `appendChild` | `cases.js`, `case.js`, `detective.js` |
-| `classList.add / remove / toggle` | FAQ, team cards, suspects, evidence notes, hints, badges |
-| `addEventListener` (click, change, submit) + arrow functions | All JS files |
-| `event.preventDefault()` on a form | `detective.js`, `agency.js` |
-| Arrays + objects + `forEach`, `slice` | `data.js` and every JS file |
-| `localStorage` + `JSON.stringify` / `JSON.parse` / `clear` | `main.js`, `case.js`, `detective.js` |
-| `fetch()` + `.then()` + `.catch()` (jsonplaceholder.typicode.com) | Rival detectives in `detective.js` |
-
-## 🕵️ Spoilers (for testing only!)
-
-Cookie Heist → Leo · Exam Papers → Gent · Library Ghost → Dafina · Golden Mic → Kushtrim · Robotics Lab → Rina · Painting → Besim
+- HTML (semantic tags, forms, tables)
+- CSS (flexbox, grid, transitions, animations, media queries)
+- JavaScript (DOM, events, form validation, `localStorage`, `fetch()`)
