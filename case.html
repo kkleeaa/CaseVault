@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Investigate a mystery: question suspects, inspect evidence and accuse the culprit.">
+    <title>Investigation - Case Vault</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/case.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a class="logo" href="index.html">🔐 Case Vault</a>
+            <p class="tagline">Unsolved mysteries. Real clues. Only one truth.</p>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="cases.html" aria-current="page">Case Files</a>
+                <a href="detective.html">Detective HQ</a>
+                <a href="agency.html">The Agency</a>
+                <span class="rank-badge" id="rank-badge">🔍 Rookie · 0 pts</span>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <a class="back-link" href="cases.html">← Back to Case Files</a>
+
+        <!-- Shown when no case is chosen or the case is still locked -->
+        <section class="card case-error" id="case-error" style="display: none;">
+            <p class="error-icon">🚫</p>
+            <h1 id="error-title">No case chosen</h1>
+            <p id="error-text">Pick a case from the Case Files first.</p>
+            <a class="btn btn-red" href="cases.html">Go to Case Files</a>
+        </section>
+
+        <div id="case-content">
+            <!-- Case header -->
+            <section class="case-head">
+                <div class="case-title-box">
+                    <span class="tab" id="case-number">CASE #000</span>
+                    <div class="folder title-folder">
+                        <div class="icon-circle" id="case-icon">🔍</div>
+                        <div>
+                            <h1 id="case-title">Loading case...</h1>
+                            <p class="case-meta">
+                                <span id="case-location"></span>
+                                <span class="pill" id="case-difficulty"></span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="score-box">
+                    <strong id="case-points">100</strong>
+                    <span>Case points</span>
+                </div>
+            </section>
+
+            <p class="solved-banner" id="solved-banner" style="display: none;"></p>
+
+            <div class="case-layout">
+                <div>
+                    <!-- Story -->
+                    <section>
+                        <span class="label">CASE BRIEF</span>
+                        <div class="paper" id="case-story"></div>
+                    </section>
+
+                    <!-- Suspects -->
+                    <section>
+                        <span class="label">LINE-UP</span>
+                        <h2>The suspects</h2>
+                        <p class="intro">Interrogate each suspect to hear their alibi. Talking is free!</p>
+                        <div class="suspect-grid" id="suspect-grid"></div>
+                    </section>
+
+                    <!-- Evidence -->
+                    <section>
+                        <span class="label">EVIDENCE BOARD</span>
+                        <h2>Clues found at the scene</h2>
+                        <p class="intro">Click a note to inspect it. Click again to close it.</p>
+                        <div class="cork-board" id="evidence-board"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Case Vault</strong> · Made by Team Case Vault at FIEK · No real detectives were harmed.</p>
+    </footer>
+</body>
+
+</html>
