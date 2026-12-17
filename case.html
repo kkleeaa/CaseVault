@@ -29,7 +29,7 @@
     <main>
         <a class="back-link" href="cases.html">← Back to Case Files</a>
 
-        <!-- Shown when no case is chosen or the case is still locked -->
+        
         <section class="card case-error" id="case-error" style="display: none;">
             <p class="error-icon">🚫</p>
             <h1 id="error-title">No case chosen</h1>
@@ -38,7 +38,7 @@
         </section>
 
         <div id="case-content">
-            <!-- Case header -->
+            
             <section class="case-head">
                 <div class="case-title-box">
                     <span class="tab" id="case-number">CASE #000</span>
@@ -64,13 +64,13 @@
 
             <div class="case-layout">
                 <div>
-                    <!-- Story -->
+                    
                     <section>
                         <span class="label">CASE BRIEF</span>
                         <div class="paper" id="case-story"></div>
                     </section>
 
-                    <!-- Suspects -->
+                    
                     <section>
                         <span class="label">LINE-UP</span>
                         <h2>The suspects</h2>
@@ -78,7 +78,7 @@
                         <div class="suspect-grid" id="suspect-grid"></div>
                     </section>
 
-                    <!-- Evidence -->
+                    
                     <section>
                         <span class="label">EVIDENCE BOARD</span>
                         <h2>Clues found at the scene</h2>
@@ -86,13 +86,57 @@
                         <div class="cork-board" id="evidence-board"></div>
                     </section>
                 </div>
+
+                <aside>
+                    
+                    <div class="card side-card">
+                        <h3>💡 Hints</h3>
+                        <p class="side-text">Stuck? Each hint costs <strong>15 points</strong>.</p>
+                        <ol class="hint-list" id="hint-list"></ol>
+                        <button class="btn btn-white full-width" type="button" id="hint-button">Get a hint (−15)</button>
+                    </div>
+
+                    <div class="card side-card notebook">
+                        <h3>📓 Detective notebook</h3>
+                        <label class="side-text" for="notes">Write down your theories.</label>
+                        <textarea id="notes" rows="7" placeholder="The butler did it... or did he?"></textarea>
+                        <button class="btn full-width" type="button" id="save-notes">💾 Save notes</button>
+                        <p class="save-status" id="save-status"></p>
+                    </div>
+                </aside>
             </div>
+
+        
+            <section class="card accuse-section" id="accuse-section">
+                <span class="label">MOMENT OF TRUTH</span>
+                <h2>Who did it?</h2>
+                <p class="intro">Click the culprit. A wrong accusation costs <strong>20 points</strong>.</p>
+                <div class="accuse-buttons" id="accuse-buttons"></div>
+                <p class="feedback" id="feedback"></p>
+            </section>
+
+            <section class="card result fade-in" id="result" style="display: none;">
+                <span class="stamp big-stamp">CASE CLOSED</span>
+                <h2>You cracked it!</h2>
+                <p class="result-culprit" id="result-culprit"></p>
+                <p class="result-stats" id="result-stats"></p>
+                <p class="result-explanation" id="result-explanation"></p>
+                <p class="result-extra" id="result-extra"></p>
+                <div class="result-buttons">
+                    <a class="btn btn-red" href="cases.html">📂 Next case</a>
+                    <a class="btn btn-white" href="detective.html">🏅 My Detective HQ</a>
+                </div>
+            </section>
         </div>
     </main>
 
     <footer>
         <p>&copy; 2026 <strong>Case Vault</strong> · Made by Team Case Vault at FIEK · No real detectives were harmed.</p>
     </footer>
+
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/case.js" defer></script>
 </body>
 
 </html>
