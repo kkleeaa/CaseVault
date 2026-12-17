@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Case Vault — solve fun unsolved mysteries with clues, suspects and hints.">
+    <title>Home - Case Vault</title>
+    <meta name="claude:search" content="Case Vault is a playful detective game website where players open case files, question suspects, inspect evidence on a cork board, use hints and accuse the culprit. Manila folders, rubber stamps and a dark header with a yellow stripe give it a comic detective look. Similar to a whodunit puzzle game.">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a class="logo" href="index.html">🔐 Case Vault</a>
+            <p class="tagline">Unsolved mysteries. Real clues. Only one truth.</p>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html" aria-current="page">Home</a>
+                <a href="cases.html">Case Files</a>
+                <a href="detective.html">Detective HQ</a>
+                <a href="agency.html">The Agency</a>
+                <span class="rank-badge" id="rank-badge">🔍 Rookie · 0 pts</span>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero">
+            <div>
+                <span class="label">CLASSIFIED</span>
+                <h1>Every mystery is locked in the vault. <span class="highlight">Can you crack it?</span></h1>
+                <p class="hero-text">Suspects are lying. Clues are hiding. The vault is waiting for a detective like you...</p>
+
+                <div class="hero-buttons">
+                    <a class="btn btn-red" href="cases.html">🔓 Open the Vault</a>
+                    <a class="btn btn-white" href="#how-to-play">How to play</a>
+                </div>
+            </div>
+
+            <div class="hero-folder">
+                <span class="tab">CASE #???</span>
+                <div class="folder">
+                    <span class="stamp">TOP SECRET</span>
+                    <p class="hero-emoji">🕵️</p>
+                    <p class="hero-folder-text">6 cases. 24 suspects. 32 clues.<br>Only one culprit each time.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats" aria-label="Game statistics">
+            <div class="stat">
+                <strong>6</strong>
+                <span>Unsolved cases</span>
+            </div>
+            <div class="stat">
+                <strong>24</strong>
+                <span>Shady suspects</span>
+            </div>
+            <div class="stat">
+                <strong>32</strong>
+                <span>Pieces of evidence</span>
+            </div>
+            <div class="stat">
+                <strong>1</strong>
+                <span>Truth per case</span>
+            </div>
+        </section>
+
+        <!-- HOW TO PLAY -->
+        <section id="how-to-play">
+            <span class="label">THE RULES</span>
+            <h2>How to play</h2>
+            <p class="intro">Every case starts with 100 points. Think carefully, because every hint and every wrong guess costs you.</p>
+
+            <div class="steps">
+                <article class="card step">
+                    <span class="step-number">1</span>
+                    <p class="step-icon">📂</p>
+                    <h3>Pick a case</h3>
+                    <p>Open a case file from the vault. Start easy, then work your way up to Top Secret.</p>
+                </article>
+                <article class="card step">
+                    <span class="step-number">2</span>
+                    <p class="step-icon">🗣️</p>
+                    <h3>Interrogate</h3>
+                    <p>Question every suspect and read their alibis. Someone is lying.</p>
+                </article>
+                <article class="card step">
+                    <span class="step-number">3</span>
+                    <p class="step-icon">📌</p>
+                    <h3>Inspect evidence</h3>
+                    <p>Open the clues on the evidence board. Stuck? A hint costs 15 points.</p>
+                </article>
+                <article class="card step">
+                    <span class="step-number">4</span>
+                    <p class="step-icon">☝️</p>
+                    <h3>Accuse!</h3>
+                    <p>Point at the culprit. A wrong accusation costs 20 points, so be sure.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- FEATURED CASE (filled by home.js) -->
+        <section>
+            <span class="label">TODAY'S PICK</span>
+            <h2>Featured case</h2>
+            <div id="featured-case">
+                <p>Loading the featured case...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Case Vault</strong> · Made by Team Case Vault at FIEK · No real detectives were harmed.</p>
+    </footer>
+
+</body>
+</html>
