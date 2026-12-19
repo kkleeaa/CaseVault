@@ -60,11 +60,11 @@ Every page loads `data.js` and `main.js` first, then its own script.
 
 | Member | Part | Files |
 |---|---|---|
-| ________ | Home page and shared styles | `index.html`, `css/base.css`, `css/home.css`, `js/main.js`, `js/home.js` |
-| ________ | Case Files and case data | `cases.html`, `css/cases.css`, `js/data.js`, `js/cases.js` |
-| ________ | Investigation page | `case.html`, `css/case.css`, `js/case.js` |
-| ________ | Detective HQ | `detective.html`, `css/detective.css`, `js/detective.js` |
-| ________ | The Agency | `agency.html`, `css/agency.css`, `js/agency.js` |
+| Jon Geci | Home page and shared styles | `index.html`, `css/base.css`, `css/home.css`, `js/main.js`, `js/home.js` |
+| Jona Dika | Case Files and case data | `cases.html`, `css/cases.css`, `js/data.js`, `js/cases.js` |
+| Klea Rexhepi | Investigation page | `case.html`, `css/case.css`, `js/case.js` |
+| Ledri Jashari | Detective HQ | `detective.html`, `css/detective.css`, `js/detective.js` |
+| Taulant Mecinaj | The Agency | `agency.html`, `css/agency.css`, `js/agency.js` |
 
 Team Lead: Klea Rexhepi
 
