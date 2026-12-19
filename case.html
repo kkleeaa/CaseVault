@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Investigate a mystery: question suspects, inspect evidence and accuse the culprit.">
+    <title>Investigation - Case Vault</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/case.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a class="logo" href="index.html">🔐 Case Vault</a>
+            <p class="tagline">Unsolved mysteries. Real clues. Only one truth.</p>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="cases.html" aria-current="page">Case Files</a>
+                <a href="detective.html">Detective HQ</a>
+                <a href="agency.html">The Agency</a>
+                <span class="rank-badge" id="rank-badge">🔍 Rookie · 0 pts</span>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <a class="back-link" href="cases.html">← Back to Case Files</a>
+
+        
+        <section class="card case-error" id="case-error" style="display: none;">
+            <p class="error-icon">🚫</p>
+            <h1 id="error-title">No case chosen</h1>
+            <p id="error-text">Pick a case from the Case Files first.</p>
+            <a class="btn btn-red" href="cases.html">Go to Case Files</a>
+        </section>
+
+        <div id="case-content">
+            
+            <section class="case-head">
+                <div class="case-title-box">
+                    <span class="tab" id="case-number">CASE #000</span>
+                    <div class="folder title-folder">
+                        <div class="icon-circle" id="case-icon">🔍</div>
+                        <div>
+                            <h1 id="case-title">Loading case...</h1>
+                            <p class="case-meta">
+                                <span id="case-location"></span>
+                                <span class="pill" id="case-difficulty"></span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="score-box">
+                    <strong id="case-points">100</strong>
+                    <span>Case points</span>
+                </div>
+            </section>
+
+            <p class="solved-banner" id="solved-banner" style="display: none;"></p>
+
+            <div class="case-layout">
+                <div>
+                    
+                    <section>
+                        <span class="label">CASE BRIEF</span>
+                        <div class="paper" id="case-story"></div>
+                    </section>
+
+                    
+                    <section>
+                        <span class="label">LINE-UP</span>
+                        <h2>The suspects</h2>
+                        <p class="intro">Interrogate each suspect to hear their alibi. Talking is free!</p>
+                        <div class="suspect-grid" id="suspect-grid"></div>
+                    </section>
+
+                    
+                    <section>
+                        <span class="label">EVIDENCE BOARD</span>
+                        <h2>Clues found at the scene</h2>
+                        <p class="intro">Click a note to inspect it. Click again to close it.</p>
+                        <div class="cork-board" id="evidence-board"></div>
+                    </section>
+                </div>
+
+                <aside>
+                    
+                    <div class="card side-card">
+                        <h3>💡 Hints</h3>
+                        <p class="side-text">Stuck? Each hint costs <strong>15 points</strong>.</p>
+                        <ol class="hint-list" id="hint-list"></ol>
+                        <button class="btn btn-white full-width" type="button" id="hint-button">Get a hint (−15)</button>
+                    </div>
+
+                    <div class="card side-card notebook">
+                        <h3>📓 Detective notebook</h3>
+                        <label class="side-text" for="notes">Write down your theories.</label>
+                        <textarea id="notes" rows="7" placeholder="The butler did it... or did he?"></textarea>
+                        <button class="btn full-width" type="button" id="save-notes">💾 Save notes</button>
+                        <p class="save-status" id="save-status"></p>
+                    </div>
+                </aside>
+            </div>
+
+        
+            <section class="card accuse-section" id="accuse-section">
+                <span class="label">MOMENT OF TRUTH</span>
+                <h2>Who did it?</h2>
+                <p class="intro">Click the culprit. A wrong accusation costs <strong>20 points</strong>.</p>
+                <div class="accuse-buttons" id="accuse-buttons"></div>
+                <p class="feedback" id="feedback"></p>
+            </section>
+
+            <section class="card result fade-in" id="result" style="display: none;">
+                <span class="stamp big-stamp">CASE CLOSED</span>
+                <h2>You cracked it!</h2>
+                <p class="result-culprit" id="result-culprit"></p>
+                <p class="result-stats" id="result-stats"></p>
+                <p class="result-explanation" id="result-explanation"></p>
+                <p class="result-extra" id="result-extra"></p>
+                <div class="result-buttons">
+                    <a class="btn btn-red" href="cases.html">📂 Next case</a>
+                    <a class="btn btn-white" href="detective.html">🏅 My Detective HQ</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Case Vault</strong> · Made by Team Case Vault at FIEK · No real detectives were harmed.</p>
+    </footer>
+
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/case.js" defer></script>
+</body>
+
+</html>
