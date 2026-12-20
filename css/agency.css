@@ -1,0 +1,190 @@
+/* Low-specificity defaults for opening the page before base.css is available. */
+:where(body.agency) {
+    margin: 0;
+    background: #fff8ea;
+    color: #1f1a33;
+    font: 16px/1.5 Arial, sans-serif;
+}
+
+:where(.agency header, .agency footer) {
+    padding: 18px 5%;
+    background: #1f1a33;
+    color: white;
+    text-align: center;
+}
+
+:where(.agency header) {
+    border-bottom: 5px solid #ffd23f;
+}
+
+:where(.agency header a) {
+    color: inherit;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+:where(.agency .logo, .agency [aria-current], .agency header a:hover) {
+    color: #ffd23f;
+}
+
+:where(.agency .logo) {
+    font-size: 26px;
+}
+
+:where(.agency .tagline, .agency footer p) {
+    margin: 0 0 8px;
+}
+
+:where(.agency nav) {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+}
+
+:where(.agency main) {
+    width: min(90%, 1100px);
+    margin: 32px auto;
+}
+
+.agency h1 {
+    margin: 0;
+    font-size: clamp(38px, 5vw, 48px);
+}
+
+.agency h2 {
+    margin: 24px 0 12px;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 16px;
+}
+
+.team-member, #report-form, .preview .folder {
+    padding: 18px;
+    background: white;
+    border: 2px solid #1f1a33;
+    border-radius: 12px;
+    box-shadow: 4px 4px #1f1a33;
+}
+
+.team-member {
+    border-top: 8px solid #1fb5a5;
+}
+
+.team-member h3, .team-member p, #preview-help {
+    margin: 0;
+}
+
+.team-member p {
+    font-size: 15px;
+    color: #4a4363;
+}
+
+.report-layout, #report-form {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 28px;
+    align-items: start;
+}
+
+#report-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#report-form .field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    font-weight: bold;
+}
+
+#report-form .full-row {
+    grid-column: 1 / -1;
+}
+
+#report-form .field :is(input, select, textarea), #report-form button {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 2px solid #1f1a33;
+    border-radius: 8px;
+    background: #fff8ea;
+    color: #1f1a33;
+    font: inherit;
+    font-weight: normal;
+}
+
+#report-form textarea {
+    resize: vertical;
+}
+
+#report-form button {
+    background: #bd303b;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#report-form button:hover {
+    background: #96202c;
+}
+
+.preview .tab {
+    display: inline-block;
+    margin: 0;
+    padding: 8px 18px;
+    border-radius: 10px 10px 0 0;
+    background: #1f1a33;
+    color: #ffd23f;
+}
+
+.preview .folder {
+    border-top-left-radius: 0;
+    background: #ffe69a;
+    overflow-wrap: anywhere;
+}
+
+#preview-title {
+    margin: 0;
+    font-size: 24px;
+}
+
+#preview-story {
+    white-space: pre-wrap;
+}
+
+#preview-author {
+    margin-bottom: 0;
+    font-weight: bold;
+}
+
+.faq details {
+    padding: 14px 0;
+    border-top: 1px solid #bfb6a5;
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.faq p {
+    margin: 8px 0 0;
+}
+
+@media (max-width: 800px) {
+    .report-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    #report-form, .team-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
