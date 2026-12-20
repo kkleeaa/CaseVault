@@ -1,0 +1,209 @@
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+
+
+.case-error {
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.error-icon {
+    margin-bottom: 8px;
+    font-size: 64px;
+    line-height: 1;
+}
+
+
+
+.case-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.case-title-box {
+    flex: 1;
+    min-width: 280px;
+}
+
+.title-folder {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.title-folder .icon-circle {
+    margin: 0;
+}
+
+.case-head h1 {
+    margin-bottom: 6px;
+    font-size: 36px;
+}
+
+.case-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: #4a4363;
+    font-weight: 700;
+}
+
+.score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 150px;
+    padding: 18px;
+    color: white;
+    background-color: #1f1a33;
+    border-radius: 14px;
+    box-shadow: 6px 6px 0 #7b4dd6;
+}
+
+.score-box strong {
+    color: #ffd23f;
+    font-size: 46px;
+    line-height: 1.1;
+}
+
+.score-box span {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.solved-banner {
+    padding: 12px 18px;
+    background-color: #c8f5e9;
+    border: 2px solid #1fb5a5;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+
+
+.case-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 36px;
+    margin-top: 36px;
+}
+
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+.paper {
+    padding: 28px 30px;
+    background-color: white;
+    border: 3px solid #1f1a33;
+    border-left: 12px solid #ef3e4a;
+    border-radius: 6px;
+    box-shadow: 6px 6px 0 #1f1a33;
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+}
+
+.paper p {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dfe8f5;
+}
+
+.paper p:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+
+
+.suspect-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.suspect-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+}
+
+.suspect-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.suspect-head .icon-circle {
+    width: 62px;
+    height: 62px;
+    margin: 0;
+    background-color: #efe7ff;
+    font-size: 32px;
+    line-height: 56px;
+}
+
+.suspect-card h3 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.suspect-role {
+    margin: 0;
+    color: #4a4363;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+.suspect-details {
+    display: none;
+}
+
+.suspect-card.questioned {
+    background-color: #fffbe8;
+}
+
+.suspect-card.questioned .suspect-details {
+    display: block;
+    animation: fade-in 0.4s ease-out;
+}
+
+.alibi {
+    padding: 12px 14px;
+    background-color: white;
+    border: 2px solid #1f1a33;
+    border-radius: 14px;
+}
+
+.motive {
+    margin: 0;
+    font-size: 15px;
+}
+
+.suspect-card .btn {
+    justify-self: start;
+    margin-top: auto;
+    padding: 8px 16px;
+    font-size: 15px;
+}
