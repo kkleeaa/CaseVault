@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your detective ID and track your rank, badges and solved cases in Case Vault.">
+    <title>Detective HQ - Case Vault</title>
+</head>
+
+<body class="detective">
+    <header>
+        <div class="header-inner">
+            <a class="logo" href="index.html">🔐 Case Vault</a>
+            <p class="tagline">Unsolved mysteries. Real clues. Only one truth.</p>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="cases.html">Case Files</a>
+                <a href="detective.html" aria-current="page">Detective HQ</a>
+                <a href="agency.html">The Agency</a>
+                <span class="rank-badge" id="rank-badge">🔍 Rookie · 0 pts</span>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>Detective HQ</h1>
+        <p class="intro">Create your detective identity and keep track of your investigations.</p>
+
+        <!-- DETECTIVE ID -->
+        <section aria-labelledby="registration-heading">
+            <h2 id="registration-heading">Detective ID registration</h2>
+
+            <div class="registration-layout">
+                <form class="card" id="detective-form" method="post">
+                    <div class="field">
+                        <label for="detective-name">Detective name</label>
+                        <input type="text" id="detective-name" name="name" autocomplete="name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="detective-email">Email</label>
+                        <input type="email" id="detective-email" name="email" autocomplete="email" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="detective-age">Age</label>
+                        <input type="number" id="detective-age" name="age" min="1" max="120" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="detective-avatar">Avatar</label>
+                        <select id="detective-avatar" name="avatar" required>
+                            <option value="">Choose an avatar</option>
+                            <option value="detective">🕵️ Detective</option>
+                            <option value="magnifier">🔍 Investigator</option>
+                            <option value="owl">🦉 Observer</option>
+                            <option value="fox">🦊 Strategist</option>
+                        </select>
+                    </div>
+
+                    <div class="field full-row">
+                        <label for="detective-specialty">Specialty</label>
+                        <select id="detective-specialty" name="specialty" required>
+                            <option value="">Choose a specialty</option>
+                            <option>Evidence analysis</option>
+                            <option>Interrogation</option>
+                            <option>Deduction</option>
+                            <option>Forensics</option>
+                        </select>
+                    </div>
+
+                    <div class="field full-row">
+                        <label for="detective-motto">Detective motto</label>
+                        <textarea id="detective-motto" name="motto" rows="3" maxlength="120"
+                            placeholder="Every clue matters." required></textarea>
+                    </div>
+
+                    <label class="full-row">
+                        <input type="checkbox" id="detective-oath" name="oath" required>
+                        I promise to follow the evidence and seek the truth.
+                    </label>
+
+                    <button type="submit" class="btn btn-red full-row" disabled>Create detective ID</button>
+                </form>
+
+                <aside class="preview" aria-labelledby="id-heading">
+                    <h3 class="tab" id="id-heading">Detective ID card</h3>
+                    <div class="folder" id="detective-id-card" aria-live="polite">
+                        <p>Your detective ID will appear here after registration.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- RANK AND STATS -->
+        <section aria-labelledby="rank-heading">
+            <h2 id="rank-heading">Detective rank</h2>
+
+            <div class="card rank-box">
+                <h3>Current rank: <span id="current-rank">Rookie</span></h3>
+                <div class="stats">
+                    <div class="stat">
+                        <strong id="total-points">0</strong>
+                        <span>Total points</span>
+                    </div>
+                    <div class="stat">
+                        <strong id="cases-solved">0</strong>
+                        <span>Cases solved</span>
+                    </div>
+                    <div class="stat">
+                        <strong id="badges-earned">0</strong>
+                        <span>Badges earned</span>
+                    </div>
+                </div>
+
+                <h3>Rank ladder</h3>
+                <ol class="rank-ladder" id="rank-ladder">
+                    <li aria-current="step">Rookie (current rank)</li>
+                    <li>Investigator</li>
+                    <li>Detective</li>
+                    <li>Inspector</li>
+                    <li>Mastermind</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- BADGES -->
+        <section aria-labelledby="badges-heading">
+            <h2 id="badges-heading">Badges</h2>
+            <p class="intro">Earn badges as you solve cases and improve your detective skills.</p>
+
+            <div class="badges-grid" id="badges-grid">
+                <article class="card badge" id="badge-first-case">
+                    <h3>🔍 First Case</h3>
+                    <p>Locked</p>
+                </article>
+                <article class="card badge" id="badge-sharp-eye">
+                    <h3>👁️ Sharp Eye</h3>
+                    <p>Locked</p>
+                </article>
+                <article class="card badge" id="badge-no-hints">
+                    <h3>💡 No Hints</h3>
+                    <p>Locked</p>
+                </article>
+                <article class="card badge" id="badge-perfect-case">
+                    <h3>⭐ Perfect Case</h3>
+                    <p>Locked</p>
+                </article>
+                <article class="card badge" id="badge-top-secret">
+                    <h3>🔐 Top Secret</h3>
+                    <p>Locked</p>
+                </article>
+                <article class="card badge" id="badge-mastermind">
+                    <h3>🏆 Mastermind</h3>
+                    <p>Locked</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- CASE HISTORY -->
+        <section aria-labelledby="history-heading">
+            <h2 id="history-heading">Case history</h2>
+            <div class="card table-wrapper">
+                <table id="case-history">
+                    <caption>Your solved investigations</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Case</th>
+                            <th scope="col">Difficulty</th>
+                            <th scope="col">Points</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <tr>
+                            <td colspan="4">No cases solved yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><a class="btn btn-red" href="cases.html">Open Case Files</a></p>
+        </section>
+
+        <!-- RIVALS (filled by JavaScript later) -->
+        <section aria-labelledby="rivals-heading">
+            <h2 id="rivals-heading">Rival detectives</h2>
+            <ul class="rivals-list" id="rivals-list">
+                <li>Rival detectives will appear here.</li>
+            </ul>
+        </section>
+
+        <!-- RESET -->
+        <section class="card" aria-labelledby="reset-heading">
+            <h2 id="reset-heading">Reset progress</h2>
+            <p>Resetting your progress will remove your detective profile, solved cases, points and badges.</p>
+            <button type="button" class="btn btn-red" id="reset-progress" disabled>Reset progress</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Case Vault</strong> · Made by Team Case Vault at FIEK · No real detectives were harmed.</p>
+    </footer>
+</body>
+
+</html>
