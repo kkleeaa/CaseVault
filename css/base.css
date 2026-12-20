@@ -1,0 +1,336 @@
+/*   CASE VAULT — base.css
+   👤 PERSON 1 (Site shell + Home)
+   Shared styles for every page: header, navigation,
+   buttons, cards, labels and footer.
+
+   Colours we use:
+   #1f1a33 dark ink      #fff8ea paper (background)
+   #f7d78f manila folder  #ef3e4a red
+   #ffd23f yellow         #7b4dd6 purple
+   ========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #1f1a33;
+    background-color: #fff8ea;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    line-height: 1.2;
+}
+
+h2 {
+    margin-bottom: 8px;
+    font-size: 32px;
+}
+
+p {
+    margin-top: 0;
+}
+
+a {
+    color: #7b4dd6;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #7b4dd6;
+    outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+
+header {
+    position: relative;
+    z-index: 10;
+    padding: 20px 24px;
+    color: white;
+    background-color: #1f1a33;
+    border-bottom: 10px solid #ffd23f;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: inline-block;
+    margin: 0;
+    color: #ffd23f;
+    font-size: 34px;
+    text-decoration: none;
+}
+
+.tagline {
+    margin: 4px 0 14px;
+    color: #d8d0f0;
+}
+
+header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+header nav a {
+    display: inline-block;
+    padding: 8px 16px;
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+header nav a:hover,
+header nav a[aria-current="page"] {
+    color: #1f1a33;
+    background-color: #ffd23f;
+}
+
+.rank-badge {
+    padding: 6px 14px;
+    background-color: #7b4dd6;
+    border: 2px solid #ffd23f;
+    border-radius: 999px;
+    font-size: 14px;
+}
+
+/* ---------- Layout ---------- */
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 44px 24px;
+    flex: 1;
+}
+
+section {
+    margin-bottom: 56px;
+}
+
+/* small black label above a title, like a file tag */
+.label {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 2px 10px;
+    color: #ffd23f;
+    background-color: #1f1a33;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.intro {
+    max-width: 650px;
+    margin-bottom: 24px;
+    color: #4a4363;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    display: inline-block;
+    padding: 11px 20px;
+    color: #1f1a33;
+    background-color: #ffd23f;
+    border: 3px solid #1f1a33;
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 #1f1a33;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 4px 7px 0 #1f1a33;
+}
+
+.btn-red {
+    color: white;
+    background-color: #ef3e4a;
+}
+
+.btn-white {
+    background-color: white;
+}
+
+/* ---------- Cards, pills, stamp ---------- */
+
+.card {
+    padding: 24px;
+    background-color: white;
+    border: 3px solid #1f1a33;
+    border-radius: 14px;
+    box-shadow: 6px 6px 0 #1f1a33;
+}
+
+.pill {
+    display: inline-block;
+    padding: 2px 12px;
+    border: 2px solid #1f1a33;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.easy {
+    background-color: #b8f2c9;
+}
+
+.medium {
+    background-color: #ffd23f;
+}
+
+.hard {
+    background-color: #ff9fa6;
+}
+
+.top-secret {
+    color: #ffd23f;
+    background-color: #1f1a33;
+}
+
+/* red rubber stamp */
+.stamp {
+    display: inline-block;
+    padding: 2px 12px;
+    color: #ef3e4a;
+    border: 3px solid #ef3e4a;
+    border-radius: 6px;
+    font-family: "Courier New", monospace;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* folder tab that sits on top of a manila card */
+.tab {
+    display: inline-block;
+    padding: 3px 16px;
+    background-color: #f7d78f;
+    border: 3px solid #1f1a33;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.folder {
+    padding: 22px;
+    background-color: #f7d78f;
+    border: 3px solid #1f1a33;
+    border-radius: 0 14px 14px 14px;
+    box-shadow: 6px 6px 0 #1f1a33;
+}
+
+/* round white circle with a big emoji */
+.icon-circle {
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 12px;
+    background-color: white;
+    border: 3px solid #1f1a33;
+    border-radius: 999px;
+    font-size: 42px;
+    line-height: 74px;
+    text-align: center;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    padding: 24px;
+    color: #d8d0f0;
+    background-color: #1f1a33;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+}
+
+footer strong {
+    color: #ffd23f;
+}
+
+/* ---------- Animation ---------- */
+
+.fade-in {
+    animation: fade-in 0.5s ease-out;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 520px) {
+    .logo {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+}
