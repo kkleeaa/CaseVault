@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meet the Case Vault team, write a mystery and find out how the game works.">
+    <title>The Agency - Case Vault</title>
+</head>
+
+<body class="agency">
+    <header>
+        <div class="header-inner">
+            <a class="logo" href="index.html">🔐 Case Vault</a>
+            <p class="tagline">Unsolved mysteries. Real clues. Only one truth.</p>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="cases.html">Case Files</a>
+                <a href="detective.html">Detective HQ</a>
+                <a href="agency.html" aria-current="page">The Agency</a>
+                <span class="rank-badge" id="rank-badge">🔍 Rookie · 0 pts</span>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h1>The Agency</h1>
+
+        <section aria-labelledby="team-heading">
+            <h2 id="team-heading">Meet the team</h2>
+            <div class="team-grid" id="team-grid"></div>
+        </section>
+
+        <section aria-labelledby="report-heading">
+            <h2 id="report-heading">Report a mystery</h2>
+            <p class="intro">Invent a case for other detectives to solve.</p>
+
+            <div class="report-layout">
+                <form class="card" id="report-form" method="post">
+                    <div class="field">
+                        <label for="report-name">Your name</label>
+                        <input type="text" id="report-name" name="name" autocomplete="name" required>
+                    </div>
+                    <div class="field">
+                        <label for="report-email">Email</label>
+                        <input type="email" id="report-email" name="email" autocomplete="email" required>
+                    </div>
+                    <div class="field full-row">
+                        <label for="report-title">Mystery title</label>
+                        <input type="text" id="report-title" name="title" placeholder="The missing violin" required>
+                    </div>
+                    <div class="field">
+                        <label for="report-place">Place</label>
+                        <input type="text" id="report-place" name="place" placeholder="The concert hall" required>
+                    </div>
+                    <div class="field">
+                        <label for="report-difficulty">Difficulty</label>
+                        <select id="report-difficulty" name="difficulty" required>
+                            <option value="">Choose a level</option>
+                            <option>Easy</option>
+                            <option>Medium</option>
+                            <option>Hard</option>
+                            <option>Top Secret</option>
+                        </select>
+                    </div>
+                    <div class="field full-row">
+                        <label for="report-story">Story</label>
+                        <textarea id="report-story" name="story" rows="5" required
+                            placeholder="The violin case was locked, but the violin was gone..."></textarea>
+                    </div>
+                    <label class="full-row">
+                        <input type="checkbox" name="original" required>
+                        This mystery is my own fictional story.
+                    </label>
+                    <button type="submit" class="btn btn-red full-row" disabled>Preview mystery</button>
+                </form>
+
+                <aside class="preview" aria-labelledby="preview-heading">
+                    <h3 class="tab" id="preview-heading">Case preview</h3>
+                    <div class="folder" id="report-preview" aria-live="polite">
+                        <p id="preview-help">Your case details will appear here.</p>
+                        <div id="preview-content" hidden>
+                            <h4 id="preview-title"></h4>
+                            <p id="preview-meta"></p>
+                            <p id="preview-story"></p>
+                            <p id="preview-author"></p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently asked questions</h2>
+            <details>
+                <summary>How do I start an investigation?</summary>
+                <p>Open <a href="cases.html">Case Files</a> and choose an unlocked case. Read the brief, question the suspects and check the evidence before you accuse anyone.</p>
+            </details>
+            <details>
+                <summary>How are points calculated?</summary>
+                <p>Each case starts with 100 points. A hint costs 15 points and a wrong accusation costs 20.</p>
+            </details>
+            <details>
+                <summary>How do I unlock the Top Secret case?</summary>
+                <p>Solve three different cases to unlock the last file in the vault.</p>
+            </details>
+            <details>
+                <summary>Where can I see my progress?</summary>
+                <p>Visit <a href="detective.html">Detective HQ</a> to see your rank, badges and solved cases. Use the same browser and device to keep your progress.</p>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Case Vault</strong> · Made by Team Case Vault at FIEK · No real detectives were harmed.</p>
+    </footer>
+</body>
+
+</html>
