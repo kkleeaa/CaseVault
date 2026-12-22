@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Create your detective ID and track your rank, badges and solved cases in Case Vault.">
     <title>Detective HQ - Case Vault</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/detective.css">
 </head>
 
 <body class="detective">
@@ -87,7 +89,7 @@
 
                 <aside class="preview" aria-labelledby="id-heading">
                     <h3 class="tab" id="id-heading">Detective ID card</h3>
-                    <div class="folder" id="detective-id-card" aria-live="polite">
+                    <div class="folder" id="detective-id-card">
                         <p>Your detective ID will appear here after registration.</p>
                     </div>
                 </aside>
@@ -183,7 +185,7 @@
             <p><a class="btn btn-red" href="cases.html">Open Case Files</a></p>
         </section>
 
-        <!-- RIVALS (filled by JavaScript later) -->
+        <!-- RIVALS -->
         <section aria-labelledby="rivals-heading">
             <h2 id="rivals-heading">Rival detectives</h2>
             <ul class="rivals-list" id="rivals-list">
@@ -192,7 +194,7 @@
         </section>
 
         <!-- RESET -->
-        <section class="card" aria-labelledby="reset-heading">
+        <section class="card danger-zone" aria-labelledby="reset-heading">
             <h2 id="reset-heading">Reset progress</h2>
             <p>Resetting your progress will remove your detective profile, solved cases, points and badges.</p>
             <button type="button" class="btn btn-red" id="reset-progress" disabled>Reset progress</button>
@@ -202,6 +204,10 @@
     <footer>
         <p>&copy; 2026 <strong>Case Vault</strong> · Made by Team Case Vault at FIEK · No real detectives were harmed.</p>
     </footer>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/detective.js"></script>
 </body>
 
 </html>
+
