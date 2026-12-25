@@ -67,5 +67,148 @@ const cases = [
         ],
         culprit: "Gent Morina",
         explanation: "Sara's card opened the door while she was live on camera, so someone else had it. Sara lost it on Wednesday; Gent claimed he found it on Friday — yet it was used on Thursday night. The exam paper clip in his cart sealed it. He wanted to help his nephew. The exam was rewritten over the weekend."
+
     },
+
+    {
+        id: "library-ghost",
+        number: "003",
+        title: "The Library Ghost",
+        icon: "👻",
+        difficulty: "Medium",
+        location: "Old City Library",
+        summary: "Spooky noises, scattered books... and a 300-year-old map that is suddenly gone.",
+        story: [
+            "For three nights, staff at the Old City Library heard moaning noises and found books scattered on the floor. Everyone whispered about a ghost.",
+            "On the fourth morning, the library's treasure — a 300-year-old hand-drawn map of the city — was gone from its glass case.",
+            "Ghosts don't steal maps. Someone does."
+        ],
+        suspects: [
+            { name: "Ilir Shala", role: "Night guard", icon: "🔦", alibi: "I was at the front desk all night. Check the cameras.", motive: "Underpaid and tired of night shifts." },
+            { name: "Dafina Hasani", role: "Historian", icon: "📜", alibi: "I left at closing time, 8 PM. I was home writing my book.", motive: "Asked to borrow the map for her research. The library said no." },
+            { name: "Bora Rama", role: "Ghost-hunting streamer", icon: "📱", alibi: "I was live-streaming from the castle in Prizren that night!", motive: "A real ghost video would make her famous." },
+            { name: "Mr. Kola", role: "Head librarian", icon: "🤓", alibi: "I've been on holiday at the beach all week.", motive: "The map is insured for a lot of money." }
+        ],
+        evidence: [
+            { name: "Camera footage", icon: "🎥", detail: "The front desk camera shows Ilir at his desk all night, eating sunflower seeds and doing crosswords." },
+            { name: "Stream location", icon: "📍", detail: "Bora's stream was tagged in Prizren, and viewers saw the castle behind her live." },
+            { name: "Hotel bill", icon: "🏖️", detail: "Mr. Kola's beach hotel charged him for room service at 1:15 AM that night." },
+            { name: "Visitor log", icon: "📖", detail: "Last evening's log: \"D. Hasani — IN: 7:30 PM\". There is no OUT." },
+            { name: "White bedsheet", icon: "🛏️", detail: "A \"ghost costume\" hidden behind the history shelf. Inside: a glasses case engraved \"D.H.\"" }
+        ],
+        hints: [
+            "Ghosts don't sign visitor logs. Who came in and never left?",
+            "Check whose initials are hidden inside the \"ghost costume\".",
+            "Dafina says she left at 8 PM. The log disagrees."
+        ],
+        culprit: "Dafina Hasani",
+        explanation: "Dafina signed in at 7:30 PM but never signed out — she hid between the shelves at closing time. For three nights she played \"ghost\" to keep the staff away from the history section, then took the map. Her engraved glasses case inside the sheet gave her away. The map is safely back in its case."
+    },
+    {
+        id: "golden-mic",
+        number: "004",
+        title: "The Golden Microphone",
+        icon: "🎤",
+        difficulty: "Easy",
+        location: "Café Melodia, karaoke night",
+        summary: "The lights went out for 60 seconds. When they came back, the Golden Mic was gone.",
+        story: [
+            "Every Friday, Café Melodia hosts karaoke night, and the winner gets to sing with the famous Golden Microphone.",
+            "This Friday, the power suddenly went out. When the lights came back 60 seconds later, the Golden Mic had disappeared from its stand.",
+            "Four people were near the stage. One of them is a thief."
+        ],
+        suspects: [
+            { name: "Dua", role: "Superfan singer", icon: "💃", alibi: "I was holding up my phone flashlight the whole time — look at my video!", motive: "Has lost karaoke night 11 times in a row." },
+            { name: "Kushtrim", role: "DJ", icon: "🎧", alibi: "I ran to the fuse box to fix the power. Somebody had to!", motive: "Calls the Golden Mic \"old junk\" and wants a new one." },
+            { name: "Nora", role: "Waitress", icon: "☕", alibi: "I was carrying a tray of six hot teas. Both hands full!", motive: "None that anyone knows of." },
+            { name: "Mr. Petrit", role: "Café owner", icon: "🧔", alibi: "I was at the bar counting the money.", motive: "Has talked about selling the mic to a collector." }
+        ],
+        evidence: [
+            { name: "Dua's video", icon: "📱", detail: "In the video, the mic stand is visible until second 40, when a hand in a black glove grabs the mic." },
+            { name: "The fuse box", icon: "🔌", detail: "No fuse was blown. Someone switched the main power OFF by hand." },
+            { name: "Six teas", icon: "🍵", detail: "All six teas reached their table. Not a single drop was spilled." },
+            { name: "Bartender's word", icon: "🍸", detail: "The bartender says Mr. Petrit never left his stool during the blackout." },
+            { name: "Black gloves", icon: "🧤", detail: "The DJ always wears black gloves to handle his records. Nobody else here wears gloves." }
+        ],
+        hints: [
+            "The power cut wasn't an accident. Who was standing at the fuse box?",
+            "Watch Dua's video closely. What was the hand wearing?",
+            "Who in the café always wears black gloves?"
+        ],
+        culprit: "Kushtrim",
+        explanation: "The blackout was no accident: Kushtrim switched the power off himself, ran to the stage in the dark and grabbed the mic with his gloved hand — caught on Dua's video. He hoped the café would buy a shiny new mic. The Golden Mic was found in his record bag."
+    },
+    {
+        id: "robot-lab",
+        number: "005",
+        title: "The Locked Robotics Lab",
+        icon: "🤖",
+        difficulty: "Hard",
+        location: "University robotics lab",
+        summary: "The night before the big competition, the team's robot vanished from a locked lab.",
+        story: [
+            "The night before the national robotics competition, the university team's robot \"Bolt\" vanished from the robotics lab.",
+            "The lab door has a smart lock that records every swipe and every key. Only two people have a physical key.",
+            "The team captain is in tears and blames the rival team. But this lab is hiding more than one secret."
+        ],
+        suspects: [
+            { name: "Rina Dema", role: "Team captain", icon: "🧑‍🔧", alibi: "I left at 9 PM and went straight home. This is a nightmare!", motive: "Bolt is her baby... why would she take it?" },
+            { name: "Driton Vela", role: "Rival team captain", icon: "😎", alibi: "I was in our own lab all night fixing our robot. My whole team saw me.", motive: "Without Bolt, his team wins easily." },
+            { name: "Ardit Zeka", role: "Lab technician", icon: "🔧", alibi: "I was at my sister's wedding until 3 AM.", motive: "Has the second key to the lab." },
+            { name: "Elsa Mehmeti", role: "New team member", icon: "🆕", alibi: "I 3D-printed a part and left at 10:30. I swiped out at the door.", motive: "Nobody really knows her yet..." }
+        ],
+        evidence: [
+            { name: "Smart lock", icon: "🚪", detail: "Elsa swiped out at 10:31 PM. At 11:48 PM, someone opened the door with a physical KEY. Only Rina and Ardit have keys." },
+            { name: "3D printer log", icon: "🖨️", detail: "At 10:10 PM Elsa printed \"arm_hinge_v2\" — a spare part Rina had asked her to make." },
+            { name: "Wedding photos", icon: "💒", detail: "Dozens of timestamped photos show Ardit dancing at the wedding all night." },
+            { name: "Rival lab log", icon: "🕹️", detail: "Driton's door log and his teammates agree: he never left their lab." },
+            { name: "Group chat", icon: "💬", detail: "At 9:55 PM Rina wrote: \"Don't worry about tomorrow, I'll handle everything 🙏\" — nine hours before anyone knew Bolt was missing." },
+            { name: "Burnt smell", icon: "🔥", detail: "A burnt smell near the charging station, and a melted battery wrapper in the trash." }
+        ],
+        hints: [
+            "Someone opened the lab with a key at 11:48 PM. Only two people have one.",
+            "One of the key holders was dancing at a wedding all night.",
+            "Why promise to \"handle everything\" before anything went wrong? And what burned?"
+        ],
+        culprit: "Rina Dema",
+        explanation: "Only Rina and Ardit have keys, and Ardit was at the wedding. Rina accidentally fried Bolt's battery while testing that evening. In a panic, she came back at 11:48 PM, hid the broken robot and planned to blame the rival team. Her 9:55 PM message gave her away. The team fixed Bolt with Elsa's new hinge — and still finished third!"
+    },
+    {
+        id: "smiling-painting",
+        number: "006",
+        title: "The Painting That Smiled",
+        icon: "🖼️",
+        difficulty: "Top Secret",
+        locked: true,
+        location: "National Gallery",
+        summary: "The famous \"Lady in Blue\" has never smiled. Today, she is smiling.",
+        story: [
+            "Visitors at the National Gallery noticed something strange: the woman in the famous painting \"Lady in Blue\" is... smiling. She has never smiled before.",
+            "Experts confirm it — the painting on the wall is a forgery. The real one was swapped on Sunday night.",
+            "The gallery cameras show nothing but an empty hall. Someone planned this very carefully."
+        ],
+        suspects: [
+            { name: "Lena Ahmeti", role: "Curator", icon: "👩‍💼", alibi: "I was at a gala until 1 AM, then took a taxi home.", motive: "Just found out the gallery is cutting her budget." },
+            { name: "Besim Kurti", role: "Night guard", icon: "💂", alibi: "Quiet night. I did my rounds every hour.", motive: "Has been taking painting classes on weekends." },
+            { name: "Nol Dervishi", role: "Art restorer", icon: "🎨", alibi: "I was in Vienna for a workshop all week.", motive: "Restored \"Lady in Blue\" last year and knows every brushstroke." },
+            { name: "Yll Tahiri", role: "Art student", icon: "✏️", alibi: "I was at home studying.", motive: "His sketchbook is full of drawings of \"Lady in Blue\"." }
+        ],
+        evidence: [
+            { name: "Camera loop", icon: "📹", detail: "From 2:00 to 2:20 AM the hall camera replayed the same minute over and over. That needs the admin password — known only by Lena and Besim." },
+            { name: "Taxi + doorbell", icon: "🚕", detail: "Lena's taxi dropped her home at 1:15 AM. Her doorbell camera shows nobody left until 8 AM." },
+            { name: "Flight tickets", icon: "✈️", detail: "Nol flew to Vienna on Wednesday and returned on Tuesday." },
+            { name: "Sketchbook", icon: "📓", detail: "Yll's sketches are dated last year. They were a class assignment." },
+            { name: "Wet paint", icon: "💧", detail: "The forgery's paint is still slightly soft — it was finished in the last few days." },
+            { name: "Locker search", icon: "🧴", detail: "Besim's locker holds a tube of Prussian Blue paint (the dress colour!) and a brush with fresh blue paint." }
+        ],
+        hints: [
+            "Someone faked the camera. Only two people know the password.",
+            "One of them was home behind a doorbell camera all night.",
+            "The forger needed blue paint. Who has been \"taking painting classes\"?"
+        ],
+        culprit: "Besim Kurti",
+        explanation: "Only Lena and Besim knew the camera password, and Lena never left home. Besim had spent weeks secretly copying the painting in his classes — but he couldn't resist giving the lady a little smile. His locker had fresh Prussian Blue. The real \"Lady in Blue\" was found rolled up in his car."
+    }
+   
+    
 ]
