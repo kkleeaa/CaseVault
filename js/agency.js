@@ -1,7 +1,7 @@
 const team = [
     { name: "Jon Geci", area: "Home", work: "Built the home page, shared styles and rank display." },
     { name: "Jona Dika", area: "Case Files", work: "Organized the case data and built the case filters." },
-    { name: "Klea Rexhepi", photo: "klea-rexhepi.jpg", area: "Investigation", work: "Led the team and built the investigation room, from clues to accusations." },
+    { name: "Klea Rexhepi", photo: "images/team/klea.jpg", area: "Investigation", work: "Led the team and built the investigation room, from clues to accusations." },
     { name: "Ledri Jashari", area: "Detective HQ", work: "Built detective profiles, badges and case history." },
     { name: "Taulant Mecinaj", area: "The Agency", work: "Built the team cards, mystery reports and frequently asked questions." }
 ];
