@@ -1,0 +1,237 @@
+.agency h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    margin-bottom: 32px;
+}
+
+/* Team cards */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: start;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.team-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 8px;
+    color: inherit;
+    font-size: 16px;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.team-card:hover {
+    transform: translateY(-4px);
+}
+
+.team-card.open {
+    background-color: #fff1bb;
+}
+
+.team-card::after,
+.faq summary::after {
+    content: "+";
+    font: bold 22px/1 monospace;
+}
+
+.team-card::after {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+}
+
+.team-card.open::after,
+.faq .open summary::after {
+    content: "−";
+}
+
+.team-card .icon-circle {
+    width: 64px;
+    height: 64px;
+    background-color: #ffd23f;
+    font: bold 24px/58px "Courier New", monospace;
+}
+
+.team-card:nth-child(even) .icon-circle {
+    background-color: #d8d0f0;
+}
+
+.member-work {
+    margin: 12px 6px 0;
+    padding-top: 10px;
+    border-top: 2px dashed #1f1a33;
+    font-size: 15px;
+}
+
+/* Mystery report and case file */
+.report-layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 32px;
+}
+
+#report-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    min-width: 0;
+}
+
+.full-row {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-weight: bold;
+}
+
+.field input,
+.field select,
+.field textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px 12px;
+    background: #fff8ea;
+    color: inherit;
+    border: 2px solid #1f1a33;
+    border-radius: 8px;
+}
+
+.field textarea {
+    resize: vertical;
+}
+
+#report-form input[type=checkbox] {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    accent-color: #7b4dd6;
+}
+
+#report-form small {
+    color: #4a4363;
+}
+
+#report-status {
+    margin: 0;
+    font-weight: bold;
+}
+
+#report-status:empty {
+    display: none;
+}
+
+.preview {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.preview .tab {
+    display: table;
+    margin: 0;
+    padding: 8px 18px;
+}
+
+.preview h4 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.25;
+}
+
+#preview-story {
+    padding: 16px;
+    background-color: #fff8ea;
+    white-space: pre-wrap;
+}
+
+#preview-help,
+#preview-author {
+    margin: 0;
+}
+
+#preview-author {
+    font-weight: bold;
+}
+
+/* FAQ */
+.faq details {
+    margin-top: 16px;
+    border: 2px solid #1f1a33;
+    border-radius: 12px;
+    background-color: white;
+}
+
+.faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary:focus-visible {
+    outline: 3px solid #7b4dd6;
+    outline-offset: 3px;
+}
+
+.faq summary:hover,
+.faq .open summary {
+    background-color: #ffd23f;
+}
+
+.faq details p {
+    margin: 14px 20px;
+}
+
+@media (max-width: 960px) {
+    .team-grid {
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    }
+
+    .report-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .agency main {
+        padding: 32px 16px;
+    }
+
+    .team-grid,
+    #report-form {
+        grid-template-columns: 1fr;
+    }
+
+    .team-card {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 14px;
+        padding: 14px;
+        text-align: left;
+    }
+
+    .team-card .icon-circle {
+        grid-row: span 2;
+        margin-bottom: 0;
+    }
+
+    .member-work {
+        grid-column: 1 / -1;
+    }
+
+    #report-form {
+        padding: 16px;
+    }
+}
