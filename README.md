@@ -2,11 +2,39 @@
 
 Case Vault is a detective game website. The player opens case files, questions suspects, looks at the evidence and tries to find out who is guilty. Every case starts with 100 points. Hints and wrong accusations cost points, and the points from solved cases add up to a detective rank.
 
-Project for the web programming course at FIEK, made with HTML, CSS and JavaScript.
+Project for the web programming course at FIEK, made with HTML, CSS and JavaScript. The same game is also built with React in the `react` folder.
+
+**Live demo:** https://kkleeaa.github.io/CaseVault/
 
 ## How to run
 
-Download or clone the repository and open `index.html` in a browser. No installation is needed.
+### Online
+
+Open the live demo: https://kkleeaa.github.io/CaseVault/
+
+### On your computer
+
+1. Clone the repository:
+
+   ```
+   git clone https://github.com/kkleeaa/CaseVault.git
+   ```
+
+2. Open the `CaseVault` folder and open `index.html` in a browser. No installation is needed.
+
+When the page is opened directly from a file, the browser may block `fetch()`. In that case Detective HQ shows a built-in list of rival detectives. To load them from `data/rivals.json`, use the live demo or a local server such as the Live Server extension in VS Code.
+
+### React app
+
+The React app has all five pages. It needs [Node.js](https://nodejs.org) (LTS).
+
+```
+cd CaseVault/react
+npm install
+npm run dev
+```
+
+Then open the address shown in the terminal (usually `http://localhost:5173`).
 
 Progress (solved cases, points, the detective profile) is saved in the browser with `localStorage`, so it stays after refreshing the page.
 
@@ -44,14 +72,19 @@ CaseVault/
 │   ├── case.css
 │   ├── detective.css
 │   └── agency.css
-└── js/
-    ├── data.js         all the cases
-    ├── main.js         shared functions (points, ranks, header)
-    ├── home.js
-    ├── cases.js
-    ├── case.js
-    ├── detective.js
-    └── agency.js
+├── js/
+│   ├── data.js         all the cases
+│   ├── main.js         shared functions (points, ranks, header)
+│   ├── home.js
+│   ├── cases.js
+│   ├── case.js
+│   ├── detective.js
+│   └── agency.js
+├── data/
+│   └── rivals.json     other detectives for Detective HQ
+├── images/
+│   └── team/           team photos
+└── react/              React app (Vite + React Bootstrap)
 ```
 
 Every page loads `data.js` and `main.js` first, then its own script.
@@ -75,3 +108,5 @@ Each member worked on their own branch and opened a Pull Request, which the Team
 - HTML (semantic tags, forms, tables)
 - CSS (flexbox, grid, transitions, animations, media queries)
 - JavaScript (DOM, events, form validation, `localStorage`, `fetch()`)
+- React, React Bootstrap and Vite (`react` folder)
+- GitHub Pages (hosting)
