@@ -105,6 +105,7 @@ CaseVault/
             ├── EmptyState.jsx      message when no case matches
             ├── CaseDetailsModal.jsx
             └── Footer.jsx
+```
 
 Every page loads `data.js` and `main.js` first, then its own script.
 
