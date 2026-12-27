@@ -85,11 +85,30 @@ CaseVault/
 ├── images/
 │   └── team/           team photos
 └── react/              React app (Vite + React Bootstrap)
-```
+    ├── index.html
+    ├── package.json
+    ├── vite.config.js
+    └── src/
+        ├── main.jsx            starts the app
+        ├── App.jsx             state, filters and all the components together
+        ├── index.css
+        ├── data/
+        │   └── cases.js        the cases
+        ├── utils/
+        │   └── helpers.js      saving solved cases, difficulty colors
+        └── components/
+            ├── AppNavbar.jsx
+            ├── PageHeader.jsx      title and progress bar
+            ├── FilterBar.jsx       search and filters
+            ├── CaseGrid.jsx
+            ├── CaseCard.jsx
+            ├── EmptyState.jsx      message when no case matches
+            ├── CaseDetailsModal.jsx
+            └── Footer.jsx
 
 Every page loads `data.js` and `main.js` first, then its own script.
 
-## Team
+## Team 
 
 | Member | Part | Files |
 |---|---|---|
@@ -119,5 +138,5 @@ Google Chrome and Microsoft Edge, on desktop and mobile view.
 
 - Repository: https://github.com/kkleeaa/CaseVault
 - Live demo: https://kkleeaa.github.io/CaseVault/
-- Kanban board: KANBAN-LINK
+- Kanban board: https://github.com/users/kkleeaa/projects/1 
 - Pull Requests: https://github.com/kkleeaa/CaseVault/pulls?q=is%3Apr
