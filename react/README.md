@@ -82,10 +82,12 @@ src/
 
 ## Team
 
-|Klea Rexhepi| Project setup, App, navbar, footer and styles | `package.json`, `vite.config.js`, `index.html`, `main.jsx`, `App.jsx`, `index.css`, `AppNavbar.jsx`, `Footer.jsx` |
-|Jona Dika | Data and helpers | `data/cases.js`, `utils/helpers.js` |
-|Taulant Mecinaj| Search and filters | `FilterBar.jsx`, `EmptyState.jsx` |
-|Klea Rexhepi | Case cards and progress | `CaseGrid.jsx`, `CaseCard.jsx`, `PageHeader.jsx` |
+| Member | Part | Files |
+|---|---|---|
+| Klea Rexhepi | Project setup, App, navbar, footer and styles | `package.json`, `vite.config.js`, `index.html`, `main.jsx`, `App.jsx`, `index.css`, `AppNavbar.jsx`, `Footer.jsx` |
+| Jona Dika | Data and helpers | `data/cases.js`, `utils/helpers.js` |
+| Taulant Mecinaj | Search and filters | `FilterBar.jsx`, `EmptyState.jsx` |
+| Klea Rexhepi | Case cards and progress | `CaseGrid.jsx`, `CaseCard.jsx`, `PageHeader.jsx` |
 | Jon Geci | Case details pop-up and documentation | `CaseDetailsModal.jsx`, `README.md` |
 
 
