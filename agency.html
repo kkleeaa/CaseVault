@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Meet the Case Vault team, write a mystery and find out how the game works.">
     <title>The Agency - Case Vault</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/agency.css">
 </head>
 
 <body class="agency">
@@ -73,7 +75,9 @@
                         <input type="checkbox" name="original" required>
                         This mystery is my own fictional story.
                     </label>
-                    <button type="submit" class="btn btn-red full-row" disabled>Preview mystery</button>
+                    <small class="full-row">Only your latest report, including your email, is saved in this browser.</small>
+                    <button type="submit" class="btn btn-red full-row" disabled>Save and preview</button>
+                    <p class="full-row" id="report-status" role="status"></p>
                 </form>
 
                 <aside class="preview" aria-labelledby="preview-heading">
@@ -82,7 +86,7 @@
                         <p id="preview-help">Your case details will appear here.</p>
                         <div id="preview-content" hidden>
                             <h4 id="preview-title"></h4>
-                            <p id="preview-meta"></p>
+                            <p id="preview-meta"><span id="preview-difficulty"></span> <span id="preview-place"></span></p>
                             <p id="preview-story"></p>
                             <p id="preview-author"></p>
                         </div>
@@ -93,19 +97,19 @@
 
         <section class="faq" aria-labelledby="faq-heading">
             <h2 id="faq-heading">Frequently asked questions</h2>
-            <details>
+            <details name="agency-faq">
                 <summary>How do I start an investigation?</summary>
                 <p>Open <a href="cases.html">Case Files</a> and choose an unlocked case. Read the brief, question the suspects and check the evidence before you accuse anyone.</p>
             </details>
-            <details>
+            <details name="agency-faq">
                 <summary>How are points calculated?</summary>
                 <p>Each case starts with 100 points. A hint costs 15 points and a wrong accusation costs 20.</p>
             </details>
-            <details>
+            <details name="agency-faq">
                 <summary>How do I unlock the Top Secret case?</summary>
                 <p>Solve three different cases to unlock the last file in the vault.</p>
             </details>
-            <details>
+            <details name="agency-faq">
                 <summary>Where can I see my progress?</summary>
                 <p>Visit <a href="detective.html">Detective HQ</a> to see your rank, badges and solved cases. Use the same browser and device to keep your progress.</p>
             </details>
@@ -115,6 +119,9 @@
     <footer>
         <p>&copy; 2026 <strong>Case Vault</strong> · Made by Team Case Vault at FIEK · No real detectives were harmed.</p>
     </footer>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/agency.js"></script>
 </body>
 
 </html>
