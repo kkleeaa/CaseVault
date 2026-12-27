@@ -2,7 +2,7 @@
 
 Case Vault is a detective game website. The player opens case files, questions suspects, looks at the evidence and tries to find out who is guilty. Every case starts with 100 points. Hints and wrong accusations cost points, and the points from solved cases add up to a detective rank.
 
-Project for the web programming course at FIEK, made with HTML, CSS and JavaScript. The same game is also built with React in the `react` folder.
+Project for the web programming course at FIEK, made with HTML, CSS and JavaScript. The Case Files page is also built with React and React Bootstrap in the `react` folder.
 
 **Live demo:** https://kkleeaa.github.io/CaseVault/
 
@@ -26,7 +26,7 @@ When the page is opened directly from a file, the browser may block `fetch()`. I
 
 ### React app
 
-The React app has all five pages. It needs [Node.js](https://nodejs.org) (LTS).
+The React app is the Case Files page (case cards, progress, search and filters, case details). It needs [Node.js](https://nodejs.org) (LTS).
 
 ```
 cd CaseVault/react
@@ -110,3 +110,14 @@ Each member worked on their own branch and opened a Pull Request, which the Team
 - JavaScript (DOM, events, form validation, `localStorage`, `fetch()`)
 - React, React Bootstrap and Vite (`react` folder)
 - GitHub Pages (hosting)
+
+## Tested in
+
+Google Chrome and Microsoft Edge, on desktop and mobile view.
+
+## Links
+
+- Repository: https://github.com/kkleeaa/CaseVault
+- Live demo: https://kkleeaa.github.io/CaseVault/
+- Kanban board: KANBAN-LINK
+- Pull Requests: https://github.com/kkleeaa/CaseVault/pulls?q=is%3Apr
