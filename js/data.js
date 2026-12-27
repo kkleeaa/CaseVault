@@ -79,7 +79,7 @@ const cases = [
         location: "Old City Library",
         summary: "Spooky noises, scattered books... and a 300-year-old map that is suddenly gone.",
         story: [
-            "For three nights, staff at the Old City Library heard moaning noises and found books scattered on the floor. Everyone whispered about a ghost.",
+            "For three nights, staff at the Old City Library heard noises and found books scattered on the floor. Everyone whispered about a ghost.",
             "On the fourth morning, the library's treasure — a 300-year-old hand-drawn map of the city — was gone from its glass case.",
             "Ghosts don't steal maps. Someone does."
         ],
