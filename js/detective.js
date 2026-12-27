@@ -7,15 +7,14 @@
     const resetButton = document.getElementById("reset-progress");
 
     const profileKey = "detective";
-    const solvedKeys = ["solvedCases", "caseVaultSolved", "casevault_solved", "solved"];
-    const avatars = {
+    const rankSteps = document.querySelectorAll("#rank-ladder li");
+    const ranks = Array.from(rankSteps, function (step) { return step.textContent; });
+    const oldAvatars = {
         detective: "🕵️",
         magnifier: "🔍",
         owl: "🦉",
         fox: "🦊"
     };
-    const ranks = ["Rookie", "Investigator", "Detective", "Inspector", "Mastermind"];
-    const rankPoints = [0, 100, 200, 350, 500];
 
     function readStorage(key, fallback) {
         try {
@@ -29,6 +28,14 @@
     let profile = readStorage(profileKey, null);
     if (!profile || typeof profile !== "object" || !profile.name) {
         profile = null;
+    } else if (Object.hasOwn(oldAvatars, profile.avatar)) {
+        // Older IDs stored a word like "fox". The shared header expects the emoji.
+        profile.avatar = oldAvatars[profile.avatar];
+        try {
+            localStorage.setItem(profileKey, JSON.stringify(profile));
+        } catch (error) {
+            // The ID card can still display the converted avatar in this tab.
+        }
     }
 
     function element(tag, text, className) {
@@ -80,7 +87,7 @@
         layout.classList.add("registered");
 
         const card = element("div", "", "id-card");
-        card.appendChild(element("span", avatars[profile.avatar] || "🕵️", "icon-circle"));
+        card.appendChild(element("span", profile.avatar || "🕵️", "icon-circle"));
         card.appendChild(element("span", "DETECTIVE ID", "label"));
         card.appendChild(element("h4", profile.name));
         card.appendChild(element("p", "Email: " + profile.email));
@@ -117,6 +124,10 @@
             showMessage("Please complete every field and accept the detective oath.");
             return;
         }
+        if (/[<>]/.test(detective.name)) {
+            showMessage("Please enter a detective name without angle brackets.");
+            return;
+        }
         if (!form.checkValidity() || !Number.isInteger(detective.age) ||
             detective.age < 1 || detective.age > 120) {
             form.reportValidity();
@@ -137,70 +148,22 @@
         idCard.querySelector("button").focus();
     });
 
-    /* Use the shared progress helpers (main.js) when available.
-       The local fallback also lets HQ run before the other pages are finished. */
-    function savedCases() {
-        if (typeof getSolved === "function") {
-            const saved = getSolved();
-            if (saved && typeof saved === "object") return saved;
-        }
-        for (const key of solvedKeys) {
-            const saved = readStorage(key, null);
-            if (saved && typeof saved === "object") return saved;
-        }
-        return {};
-    }
-
-    function findCase(id) {
-        const allCases = typeof CASES !== "undefined" ? CASES :
-            typeof cases !== "undefined" ? cases : [];
-        if (Array.isArray(allCases)) {
-            return allCases.find(function (item) {
-                return String(item.id) === String(id);
-            }) || {};
-        }
-        return allCases[id] || {};
-    }
-
-    function historyEntries(saved) {
-        const entries = Array.isArray(saved) ? saved.map(function (record, index) {
-            if (record && typeof record === "object") {
-                return [record.id || record.caseId || index, record];
+    // The investigation page saves one result per case. Titles and difficulty
+    // come from data.js, while getSolved reads the first score and hint count.
+    function historyEntries() {
+        const entries = [];
+        cases.forEach(function (item) {
+            const result = getSolved(item.id);
+            if (result) {
+                entries.push({
+                    title: item.title,
+                    difficulty: item.difficulty,
+                    points: result.points,
+                    hints: result.hints
+                });
             }
-            return [record, true];
-        }) : Object.entries(saved);
-
-        return entries.filter(function (entry) {
-            const value = entry[1];
-            return value !== false && value !== null && value !== undefined &&
-                !(typeof value === "object" && value.solved === false);
-        }).map(function (entry) {
-            const id = entry[0];
-            const value = entry[1];
-            const record = typeof value === "object" ? value : {};
-            const details = findCase(id);
-            const rawPoints = typeof value === "number" ? value :
-                record.points ?? record.score ?? 0;
-            return {
-                title: record.title || record.name || details.title || details.name || String(id),
-                difficulty: record.difficulty || details.difficulty || "—",
-                points: Math.max(0, Number(rawPoints) || 0),
-                hints: record.hintsUsed ?? record.hints,
-                allClues: record.allClues === true || record.allEvidence === true
-            };
         });
-    }
-
-    function rankName(points) {
-        if (typeof getRankName === "function") {
-            const name = getRankName(points);
-            if (ranks.includes(name)) return name;
-        }
-        let rank = ranks[0];
-        rankPoints.forEach(function (minimum, index) {
-            if (points >= minimum) rank = ranks[index];
-        });
-        return rank;
+        return entries;
     }
 
     function renderHistory(entries) {
@@ -226,31 +189,23 @@
     }
 
     function updateProgress() {
-        const entries = historyEntries(savedCases());
-        const total = typeof getTotalPoints === "function" ?
-            Number(getTotalPoints()) || 0 : entries.reduce(function (sum, entry) {
-                return sum + entry.points;
-            }, 0);
-        const solved = typeof getSolvedCount === "function" ?
-            Number(getSolvedCount()) || 0 : entries.length;
-        const rank = rankName(total);
+        const entries = historyEntries();
+        const total = getTotalPoints();
+        const solved = entries.length;
+        const rank = getRankName(total);
 
         const badges = {
             "first-case": solved >= 1,
-            "sharp-eye": solved >= 3 || entries.some(function (entry) { return entry.allClues; }),
-            "no-hints": entries.some(function (entry) {
-                return entry.hints === 0 || (entry.hints === undefined && entry.points === 100);
-            }),
+            "sharp-eye": solved >= 3,
+            "no-hints": entries.some(function (entry) { return entry.hints === 0; }),
             "perfect-case": entries.some(function (entry) { return entry.points === 100; }),
-            "top-secret": entries.some(function (entry) {
-                return String(entry.difficulty).toLowerCase().replace(/[-_]/g, " ") === "top secret";
-            }),
-            mastermind: rank === "Mastermind"
+            "top-secret": entries.some(function (entry) { return entry.difficulty === "Top Secret"; }),
+            mastermind: rank === ranks[ranks.length - 1]
         };
 
         const badgeRules = {
             "first-case": "Solve one case",
-            "sharp-eye": "Inspect all clues in a solved case or solve three cases",
+            "sharp-eye": "Solve three cases",
             "no-hints": "Solve a case without hints",
             "perfect-case": "Earn 100 points in a case",
             "top-secret": "Solve a Top Secret case",
@@ -270,10 +225,10 @@
         document.getElementById("total-points").textContent = total;
         document.getElementById("cases-solved").textContent = solved;
         document.getElementById("badges-earned").textContent = earned;
-        document.getElementById("rank-badge").textContent = "🔍 " + rank + " · " + total + " pts";
+        updateRankBadge();
 
         const current = ranks.indexOf(rank);
-        document.querySelectorAll("#rank-ladder li").forEach(function (item, index) {
+        rankSteps.forEach(function (item, index) {
             item.classList.toggle("completed", index < current);
             item.textContent = ranks[index];
             if (index === current) {
@@ -285,15 +240,10 @@
         });
 
         renderHistory(entries);
-        resetButton.disabled = !profile && solved === 0 && total === 0 && !hasSavedNotes();
-    }
-
-    function hasSavedNotes() {
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            if (/^(notebook|case[-_]?notes?|notes)([-_]|$)/i.test(key)) return true;
-        }
-        return false;
+        const hasNotes = cases.some(function (item) {
+            return localStorage.getItem("notes-" + item.id) !== null;
+        });
+        resetButton.disabled = !profile && solved === 0 && !hasNotes && !localStorage.getItem("currentCase");
     }
 
     function renderRivals(rivals) {
@@ -304,7 +254,7 @@
         }).forEach(function (rival) {
             const item = document.createElement("li");
             item.appendChild(element("strong", rival.name));
-            item.appendChild(element("span", rankName(rival.points) + " · " + rival.points + " pts"));
+            item.appendChild(element("span", getRankName(rival.points) + " · " + rival.points + " pts"));
             list.appendChild(item);
         });
     }
@@ -325,22 +275,19 @@
         });
 
     resetButton.addEventListener("click", function () {
-        if (!window.confirm("Reset your detective ID and all case progress?")) return;
+        if (!window.confirm("Reset your detective ID, case notes and all case progress?")) return;
 
-        // Clear game progress only, leaving other sites' or unrelated saved data alone.
-        const keys = [profileKey, ...solvedKeys, "totalPoints", "badges", "caseVaultProgress",
-            "casevault_progress", "notes", "notebook"];
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            if (/^(notebook|case[-_]?notes?|notes)([-_]|$)/i.test(key) ||
-                /^(casevault|caseVault)[-_]?(solved|points|badges|notes|progress|profile|detective)/i.test(key)) {
-                keys.push(key);
-            }
-        }
-        keys.forEach(function (key) { localStorage.removeItem(key); });
+        // Only remove data belonging to this game, including unsolved cases' notes.
+        localStorage.removeItem(profileKey);
+        localStorage.removeItem("currentCase");
+        cases.forEach(function (item) {
+            localStorage.removeItem("solved-" + item.id);
+            localStorage.removeItem("notes-" + item.id);
+        });
 
         profile = null;
         form.reset();
+        showMessage("");
         renderProfile();
         updateProgress();
         form.elements.name.focus();
