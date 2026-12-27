@@ -1,7 +1,7 @@
 const team = [
     { name: "Jon Geci", area: "Home", work: "Built the home page, shared styles and rank display." },
     { name: "Jona Dika", area: "Case Files", work: "Organized the case data and built the case filters." },
-    { name: "Klea Rexhepi", area: "Investigation", work: "Led the team and built the investigation room, from clues to accusations." },
+    { name: "Klea Rexhepi", photo: "klea-rexhepi.jpg", area: "Investigation", work: "Led the team and built the investigation room, from clues to accusations." },
     { name: "Ledri Jashari", area: "Detective HQ", work: "Built detective profiles, badges and case history." },
     { name: "Taulant Mecinaj", area: "The Agency", work: "Built the team cards, mystery reports and frequently asked questions." }
 ];
@@ -14,10 +14,18 @@ team.forEach(function (member) {
     card.className = "card team-card";
     card.setAttribute("aria-expanded", "false");
 
-    const initials = document.createElement("span");
-    initials.className = "icon-circle";
-    initials.setAttribute("aria-hidden", "true");
-    initials.textContent = member.name.split(" ").map(part => part[0]).join("");
+    let picture;
+    if (member.photo) {
+        picture = document.createElement("img");
+        picture.className = "team-photo";
+        picture.src = member.photo;
+        picture.alt = "Photo of " + member.name;
+    } else {
+        picture = document.createElement("span");
+        picture.className = "icon-circle";
+        picture.setAttribute("aria-hidden", "true");
+        picture.textContent = member.name.split(" ").map(part => part[0]).join("");
+    }
 
     const name = document.createElement("strong");
     name.textContent = member.name;
@@ -36,7 +44,7 @@ team.forEach(function (member) {
         work.hidden = !open;
     });
 
-    card.append(initials, name, area, work);
+    card.append(picture, name, area, work);
     teamGrid.appendChild(card);
 });
 
